@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoseCum — бурмалда для элит</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+
+  <!-- Шапка -->
+  <header class="header">
+    <img src="img/logo.png" alt="Logo" class="logo">
+    
+    <!-- Кнопка Мемесы на уровне логотипа -->
+    <a href="memes.html" class="btn-memes">Мемесы</a>
+
+    <!-- Полоска -->
+    <div class="top-strip"></div>
+  </header>
+
+  <!-- Центральная кнопка "Играть" -->
+  <main class="hero">
+    <!-- Вставь свою ссылку вместо ВСТАВЬ_СЮДА_ССЫЛКУ -->
+    <a href="https://yandex.ru/games/" class="btn-play" id="playBtn">Играть</a>
+  </main>
+
+  <!-- Кнопка "Текст" справа снизу -->
+  <a href="text.html" class="btn-text">Поинтересоватся политикой</a>
+
+  <!-- Скрипт летающей кнопки -->
+  <script>
+    const btn = document.getElementById('playBtn');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let btnX = mouseX;
+    let btnY = mouseY;
+    
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animate() {
+      let distX = mouseX - btnX;
+      let distY = mouseY - btnY;
+      
+      btnX += distX / 15;
+      btnY += distY / 15;
+      
+      btn.style.transform = `translate(${btnX - btn.offsetWidth / 2}px, ${btnY - btn.offsetHeight / 2}px)`;
+      
+      if (btn.style.opacity !== '1') {
+        btn.style.opacity = '1';
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>

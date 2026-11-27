@@ -1,0 +1,282 @@
+/* Сброс базовых стилей */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-color: #5B3E87;       /* Фиолетовый фон */
+  --green-accent: #7BA843;   /* Зелёный цвет кнопки */
+  --green-dark: #618731;     /* Тёмно-зелёный */
+  --white: #FFFFFF;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  
+  /* --- ВОТ ТУТ МЕНЯЕМ ФОН --- */
+  background-image: url('../img/bg.png'); /* Путь к картинке */
+  background-size: cover;       /* Картинка заполняет весь экран */
+  background-position: center 20%; /* 50% (центр) минус ~7% (одна пятнадцатая) */background-attachment: fixed; /* Фон не прокручивается вместе с сайтом */
+  background-repeat: no-repeat; /* Не повторяем картинку */
+  /* --------------------------- */
+
+  color: var(--white);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Главная страница (убираем прокрутку) */
+body.home-page {
+  overflow: hidden;
+}
+
+/* Внутренние страницы (разрешаем прокрутку) */
+.inner-page {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   ГЛАВНАЯ СТРАНИЦА
+   ========================================= */
+
+/* Шапка */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;         
+  height: 160px;       
+  z-index: 10;
+}
+
+/* Логотип */
+.logo {
+  position: absolute;
+  top: -12px;           
+  left: -20px;          
+  height: 155px;       
+  width: auto;
+  object-fit: contain;
+  z-index: 2;          
+}
+
+/* Стильная полоска сверху */
+.top-strip {
+  position: absolute;
+  top: 0;              /* Прижимаем к самому верху */
+  left: 0;
+  width: 100%;
+  height: 130px;       /* Делаем её высотой с логотип, чтобы она уходила вверх */
+  background-color: var(--bg-color); /* Фиолетовый цвет */
+  border-bottom: 4px solid var(--white); /* Белая окантовка остаётся внизу */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+  z-index: 1;          
+}
+
+/* Кнопка "Мемесы" */
+.btn-memes {
+  position: absolute;
+  top: 40%; 
+  right: 50px; 
+  transform: translateY(-50%);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 10px 25px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  z-index: 3; 
+}
+
+.btn-memes:hover {
+  background-color: var(--white);
+  color: var(--bg-color);
+}
+
+/* Кнопка "Играть" (Летающая) */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-play {
+  display: inline-block;
+  background-color: var(--green-accent);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 3rem;          
+  font-weight: 900;         
+  text-transform: uppercase;
+  padding: 20px 80px;
+  border-radius: 999px;     
+  border: 6px solid var(--white); 
+  box-shadow: 0 10px 0 rgba(0,0,0,0.2); 
+  transition: transform 0.1s ease-out; 
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999; 
+  opacity: 0; 
+}
+
+.btn-play:hover, .btn-play:active {
+  text-decoration: none;
+}
+
+/* Маленькая кнопка "Текст" */
+.btn-text {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border: 2px solid var(--white);
+  border-radius: 20px;
+  opacity: 0.25;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+
+.btn-text:hover {
+  opacity: 1;
+  background: var(--white);
+  color: var(--bg-color);
+}
+
+/* =========================================
+   ВНУТРЕННИЕ СТРАНИЦЫ (ТЕКСТ И МЕМЫ)
+   ========================================= */
+
+/* Верхняя панель */
+.header-text {
+  padding: 30px 40px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Кнопка "Назад" */
+.btn-back {
+  display: inline-block;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  background-color: transparent;
+  z-index: 2; 
+}
+
+.btn-back:hover {
+  background-color: var(--white);
+  color: var(--bg-color);
+  transform: translateY(-2px);
+}
+
+/* --- СТРАНИЦА С ТЕКСТОМ --- */
+.page {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  padding: 20px 20px 60px 20px;
+}
+
+.text-block {
+  background-color: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(10px); 
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 50px;
+  max-width: 800px; 
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  text-align: center; 
+}
+
+.text-block h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.text-block p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+/* --- СТРАНИЦА С МЕМАМИ --- */
+.page-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--white);
+  font-size: 3,5rem;             
+  font-weight: 1000;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 10px rgba(5,5,5,5); 
+}
+
+.page-memes {
+  padding: 20px 40px 60px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.memes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 30px; 
+  max-width: 1200px;
+  width: 100%;
+}
+
+.meme-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden; 
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  aspect-ratio: 1 / 1; 
+}
+
+.meme-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+}
+
+.meme-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Адаптив для мемов (телефоны) */
+@media (max-width: 900px) {
+  .memes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .memes-grid { grid-template-columns: 1fr; }
+  .page-title { font-size: 3rem; }
+}
